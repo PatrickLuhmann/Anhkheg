@@ -1,0 +1,11 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Avalonia: Anhkheg.AvaloniaUi",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Anhkheg.AvaloniaUi/Anhkheg.AvaloniaUi.csproj"
+        }
+    ]
+}

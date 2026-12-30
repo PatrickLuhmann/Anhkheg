@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "Avalonia-Development": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "BUILD_ENVIRONMENT": "Development"
+      }
+    },
+    "Avalonia-Production": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "BUILD_ENVIRONMENT": "Production"
+      }
+    }
+  }
+}

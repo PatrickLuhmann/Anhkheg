@@ -1,0 +1,230 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="400"
+			 xmlns:vm="using:Anhkheg.AvaloniaUi.ViewModels"
+			 x:Name="VehicleUserControl"
+			 x:DataType="vm:VehicleViewModel"
+			 x:Class="Anhkheg.AvaloniaUi.Views.VehicleView">
+	<Design.DataContext>
+		<!-- This only sets the DataContext for the previewer in an IDE,
+		to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+		<vm:VehicleViewModel />
+	</Design.DataContext>
+
+	<DockPanel
+		LastChildFill="True">
+		<!-- HEADER -->
+		<Grid
+			DockPanel.Dock="Top">
+			<StackPanel>
+				<StackPanel Orientation="Horizontal">
+					<TextBlock FontSize="18" Text="Vehicle Name: " />
+					<TextBlock FontSize="18" Text="{Binding Name}" />
+				</StackPanel>
+				<Grid
+					ColumnDefinitions="*,*,*,">
+					<StackPanel
+						Orientation="Horizontal"
+						Grid.Column="0">
+						<TextBlock FontSize="18" Text="Total Milage: " />
+						<TextBlock FontSize="18" Text="{Binding TotalMilage}" />
+					</StackPanel>
+					<StackPanel
+						Orientation="Horizontal"
+						Grid.Column="1">
+						<TextBlock FontSize="18" Text="Total Gallons: " />
+						<TextBlock FontSize="18" Text="{Binding TotalGallons}" />
+					</StackPanel>
+					<StackPanel
+						Orientation="Horizontal"
+						Grid.Column="2">
+						<TextBlock FontSize="18" Text="Total Cost: " />
+						<TextBlock FontSize="18" Text="{Binding TotalCost}" />
+					</StackPanel>
+				</Grid>
+			</StackPanel>
+		</Grid>
+		<!-- DATA ENTRY -->
+		<Grid
+			ColumnDefinitions="Auto, Auto"
+			RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, "
+			DockPanel.Dock="Left">
+			<TextBlock
+				FontSize="18"
+				Text="Date"
+				Grid.Row="0"
+				Grid.Column="0" />
+			<DatePicker
+				SelectedDate="{Binding DataEntryDate}"
+				Grid.Row="0"
+				Grid.Column="1" />
+			<TextBlock
+				FontSize="18"
+				Text="Cost"
+				Grid.Row="1"
+				Grid.Column="0" />
+			<TextBox
+				Text="{Binding DataEntryCost}"
+				Grid.Row="1"
+				Grid.Column="1" />
+			<TextBlock
+				FontSize="18"
+				Text="Gallons"
+				Grid.Row="2"
+				Grid.Column="0" />
+			<TextBox
+				Text="{Binding DataEntryGallons}"
+				Grid.Row="2"
+				Grid.Column="1" />
+			<TextBlock
+				FontSize="18"
+				Text="Trip Milage"
+				Grid.Row="3"
+				Grid.Column="0" />
+			<TextBox
+				Text="{Binding DataEntryTripMilage}"
+				Grid.Row="3"
+				Grid.Column="1" />
+			<TextBlock
+				FontSize="18"
+				Text="Odometer"
+				Grid.Row="4"
+				Grid.Column="0" />
+			<TextBox
+				Text="{Binding DataEntryOdometer}"
+				Grid.Row="4"
+				Grid.Column="1" />
+			<TextBlock
+				Text="{Binding DataEntryStatusMessage}"
+				IsVisible="{Binding DataEntryIsStatusMessageVisible}"
+				Grid.Row="5"
+				Grid.ColumnSpan="2" />
+			<Grid
+				ColumnDefinitions="*,*,*"
+				Grid.Row="6"
+				Grid.ColumnSpan="2">
+				<Button
+					Margin="5"
+					HorizontalAlignment="Stretch"
+					HorizontalContentAlignment="Center"
+					Grid.Column="0">one</Button>
+				<Button
+					Margin="5"
+					HorizontalAlignment="Stretch"
+					HorizontalContentAlignment="Center"
+					Grid.Column="1">two sdhjf</Button>
+				<Button
+					Margin="5"
+					HorizontalAlignment="Stretch"
+					HorizontalContentAlignment="Center"
+					Command="{Binding AddFuelPurchaseCommand}"
+					Grid.Column="2">Create</Button>
+			</Grid>
+			<StackPanel
+				Orientation="Horizontal"
+				Grid.Row="7"
+				Grid.ColumnSpan="2">
+				<Button
+					IsVisible="{Binding DataEntryIsDeleteButtonVisible}"
+					Margin="5"
+					HorizontalAlignment="Stretch"
+					HorizontalContentAlignment="Center"
+					Command="{Binding DeleteFuelPurchaseCommand}"
+					Content="Delete" />
+				<Button
+					IsVisible="{Binding DataEntryIsUpdateButtonVisible}"
+					Margin="5"
+					HorizontalAlignment="Stretch"
+					HorizontalContentAlignment="Center"
+					Command="{Binding AddFuelPurchaseCommand}"
+					Content="Update" />
+				<Button
+					IsVisible="{Binding DataEntryIsClearButtonVisible}"
+					Margin="5"
+					HorizontalAlignment="Stretch"
+					HorizontalContentAlignment="Center"
+					Command="{Binding ClearFuelPurchaseCommand}"
+					Content="Clear" />
+				<Button
+					IsVisible="{Binding DataEntryIsAddNewButtonVisible}"
+					Margin="5"
+					HorizontalAlignment="Stretch"
+					HorizontalContentAlignment="Center"
+					Command="{Binding AddFuelPurchaseCommand}"
+					Content="Add New" />
+			</StackPanel>
+		</Grid>
+		<!-- PURCHASE LIST -->
+		<Grid
+			RowDefinitions="Auto, Auto, *">
+			<TextBlock
+				Grid.Row="0"
+				HorizontalAlignment="Center"
+				FontSize="24"
+				Text="Fuel Purchases">
+			</TextBlock>
+			<Grid ColumnDefinitions="*, *, *, *, *"
+				  Grid.Row="1">
+				<TextBlock
+					HorizontalAlignment="Center"
+					Grid.Column="0"
+					Grid.Row="0">Date</TextBlock>
+				<TextBlock
+					HorizontalAlignment="Center"
+					Grid.Column="1"
+					Grid.Row="0">Gallons</TextBlock>
+				<TextBlock
+					HorizontalAlignment="Center"
+					Grid.Column="2"
+					Grid.Row="0">Trip Milage</TextBlock>
+				<TextBlock
+					HorizontalAlignment="Center"
+					Grid.Column="3"
+					Grid.Row="0">Cost</TextBlock>
+				<TextBlock
+					HorizontalAlignment="Center"
+					Grid.Column="4"
+					Grid.Row="0">Odometer</TextBlock>
+			</Grid>
+			<ListBox
+				ItemsSource="{Binding Purchases}"
+				SelectionMode="Single"
+				SelectedItem="{Binding SelectedPurchase}"
+				Grid.Row="2">
+				<ListBox.Styles>
+					<Style Selector="ListBoxItem">
+						<Setter Property="HorizontalContentAlignment" Value="Stretch" />
+					</Style>
+				</ListBox.Styles>
+				<ListBox.ItemTemplate>
+					<DataTemplate DataType="vm:PurchaseDataViewModel">
+						<Grid ColumnDefinitions="*, *, *, *, *">
+							<TextBlock
+								HorizontalAlignment="Center"
+								Text="{Binding Date, StringFormat=yyyy-MM-dd}"
+								Grid.Column="0" />
+							<TextBlock
+								HorizontalAlignment="Right"
+								Text="{Binding Gallons}"
+								Grid.Column="1" />
+							<TextBlock
+								HorizontalAlignment="Right"
+								Text="{Binding TripMilage}"
+								Grid.Column="2" />
+							<TextBlock
+								HorizontalAlignment="Right"
+								Text="{Binding Cost}"
+								Grid.Column="3" />
+							<TextBlock
+								HorizontalAlignment="Right"
+								Text="{Binding Odometer}"
+								Grid.Column="4" />
+						</Grid>
+					</DataTemplate>
+				</ListBox.ItemTemplate>
+			</ListBox>
+		</Grid>
+	</DockPanel>
+</UserControl>

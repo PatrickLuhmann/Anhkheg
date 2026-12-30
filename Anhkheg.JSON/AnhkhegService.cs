@@ -94,6 +94,18 @@ public class AnhkhegService
 		WriteDataToFile();
 	}
 
+	/// <summary>
+	/// Creates a new fuel purchase record and adds it to the data store.
+	/// </summary>
+	/// <param name="vData">The vehicle for which the purchase is being created.</param>
+	/// <param name="date">The date of the purchase.</param>
+	/// <param name="gallons">The amount of fuel.</param>
+	/// <param name="tripMilage">The trip milage.</param>
+	/// <param name="cost">The cost of the fuel.</param>
+	/// <param name="odometer">The odometer reading.</param>
+	/// <exception cref="VehicleNotFoundException">The vehicle does not exist in the data store.</exception>
+	/// <exception cref="DuplicateOdometerValueException">Each purchase must have a unique odometer reading.</exception>
+	/// <exception cref="InconsistentDateException">There is a discrepency between date and odometer with other purchases.</exception>
 	public void CreatePurchase(VehicleData vData, DateTime date, decimal gallons, decimal tripMilage, decimal cost, int odometer)
 	{
 		Vehicle? vehicle = vehicles.Find(v => v.Name == vData.Name) ?? throw new VehicleNotFoundException();

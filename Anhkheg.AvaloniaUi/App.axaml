@@ -1,0 +1,16 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Anhkheg.AvaloniaUi.App"
+             xmlns:local="using:Anhkheg.AvaloniaUi"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+		<!-- Do not touch this <== so speaketh an Avalonia tutorial -->
+        <Fluent2Theme />
+    </Application.Styles>
+</Application>

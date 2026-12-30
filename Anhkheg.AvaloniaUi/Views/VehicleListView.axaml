@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:vm="using:Anhkheg.AvaloniaUi.ViewModels"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="400"
+			 x:Class="Anhkheg.AvaloniaUi.Views.VehicleListView"
+			 x:Name="VehicleListUserControl"
+			 x:DataType="vm:VehicleListViewModel">
+	<Design.DataContext>
+		<!-- This only sets the DataContext for the previewer in an IDE,
+		to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+		<vm:VehicleListViewModel />
+	</Design.DataContext>
+
+	<UserControl.Styles>
+		<!-- My header style -->
+		<Style Selector="TextBlock.h1">
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="FontSize" Value="15"/>
+			<Setter Property="Margin" Value="5"/>
+			<Setter Property="Foreground" Value="Green"/>
+		</Style>
+
+		<!-- My checkbox style -->
+		<Style Selector="CheckBox">
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+		</Style>
+		<!-- :pointerover is a pseduoclass -->
+		<Style Selector="CheckBox:pointerover /template/ Grid#RootGrid">
+			<!-- SystemAccentColor comes from Fluent 2??? From Microsoft???-->
+			<Setter Property="Background" Value="{DynamicResource SystemAccentColor}"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Grid RowDefinitions="Auto, Auto, *, Auto">
+		<Border Grid.Row="0" Margin="5" CornerRadius="10" Background="LightBlue">
+			<TextBlock Margin="5" FontSize="24" HorizontalAlignment="Center" Text="{Binding Greeting}"/>
+		</Border>
+		<TextBlock Grid.Row="1">List Of Vehicles</TextBlock>
+		<ScrollViewer Grid.Row="2">
+			<ItemsControl ItemsSource="{Binding Vehicles}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate DataType="vm:VehicleViewModel">
+						<Grid ColumnDefinitions="*, Auto, Auto">
+							<TextBlock
+								HorizontalAlignment="Stretch"
+								Text="{Binding Name}"
+								Grid.Column="0" />
+							<Button
+								Command="{Binding #VehicleListUserControl.DataContext.SelectVehicleCommand}"
+								CommandParameter="{Binding}"
+								Grid.Column="1">Select</Button>
+							<Button
+								Command="{Binding #VehicleListUserControl.DataContext.RemoveVehicleCommand}"
+								CommandParameter="{Binding}"
+								Grid.Column="2">Delete</Button>
+						</Grid>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</ScrollViewer>
+		<TextBox Grid.Row="3"
+				 Text="{Binding NewVehicleName}"
+				 PlaceholderText="Add a new vehicle">
+			<TextBox.InnerRightContent>
+				<Button Command="{Binding AddVehicleCommand}">
+					<StackPanel Orientation="Horizontal">
+						<TextBlock Text="Add" VerticalAlignment="Center"/>
+					</StackPanel>
+				</Button>
+			</TextBox.InnerRightContent>
+			<TextBox.KeyBindings>
+				<KeyBinding Command="{Binding AddVehicleCommand}" Gesture="Enter"/>
+			</TextBox.KeyBindings>
+		</TextBox>
+	</Grid>
+
+</UserControl>

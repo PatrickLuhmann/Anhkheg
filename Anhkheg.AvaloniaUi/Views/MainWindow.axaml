@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:vm="using:Anhkheg.AvaloniaUi.ViewModels"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="450"
+		x:Class="Anhkheg.AvaloniaUi.Views.MainWindow"
+		x:DataType="vm:MainViewModel"
+		Icon="/Assets/avalonia-logo.ico"
+		Title="Anhkheg.AvaloniaUi"
+		Width="1200" Height="450">
+
+	<Design.DataContext>
+		<!-- This only sets the DataContext for the previewer in an IDE,
+		to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+		<vm:MainViewModel />
+	</Design.DataContext>
+
+	<!--
+	<Grid RowDefinitions="Auto, *">
+	<TextBox Grid.Row="0" Text="{Binding Greeting}" HorizontalAlignment="Center" />
+	<ContentControl Grid.Row="1" Content="{Binding CurrentPage}" />
+	</Grid>
+	-->
+
+	<!--
+	<ContentControl Content="{Binding CurrentPage}"/>
+	-->
+
+	<Grid
+		RowDefinitions="Auto, *"
+		ColumnDefinitions="Auto, *">
+		<TextBlock
+			HorizontalAlignment="Center"
+			Text="{Binding Greeting}"
+			Grid.Row="0"
+			Grid.ColumnSpan="2" />
+		<ContentControl
+			Content="{Binding ListOfVehicles}"
+			Grid.Row="1"
+			Grid.Column="0" />
+		<ContentControl
+			Content="{Binding VehicleToView}"
+			Grid.Row="1"
+			Grid.Column="1" />
+
+	</Grid>
+</Window>
